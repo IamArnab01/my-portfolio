@@ -10,6 +10,7 @@ const ROW_STYLES = [
   "rounded-[14px] border border-white/6 bg-white/[0.04] backdrop-blur-lg",
   "rounded-[14px] border border-white/5 bg-white/[0.025]",
   "rounded-[14px] border border-white/4 bg-white/[0.015]",
+  "rounded-[14px] border border-white/[0.03] bg-white/[0.01]",
 ];
 
 export function Timeline() {

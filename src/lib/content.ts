@@ -1,6 +1,8 @@
 // Real content — matches docs/PRD.md §2 and the approved FIBER canvas 1:1.
 // Case-study copy is drawn verbatim from Arnab_Das_Resume.pdf (the public résumé,
 // not the internal AionOS one) — nothing here goes beyond what's already public.
+// Steps AI (Nov 2026 – now) copy is written from Arnab's own work notes, at feature level only:
+// no client names, ticket numbers or internal figures.
 
 export const nav = {
   brand: "Arnab Das",
@@ -26,7 +28,7 @@ export const hero = {
     { text: "platforms.", y: 40, opacity: 0.68, blur: 1.5 },
   ],
   subhead:
-    "Software Engineer, 4 years — currently lead engineer on a multi-channel enterprise voice-AI platform and sole technical owner of a 17-repo SaaS codebase. IIT Roorkee.",
+    "Software Engineer, 4 years — now building phone and WhatsApp voice agents at Steps AI. Before that, lead engineer on an enterprise voice-AI platform and sole technical owner of a 17-repo SaaS codebase at AionOS. IIT Roorkee.",
   primaryCta: { label: "View Work", href: "#work" },
   secondaryCta: { label: "Download Résumé", href: "/resume.pdf" },
 };
@@ -44,8 +46,8 @@ export const about = {
   eyebrow: "ABOUT",
   heading: "Background",
   leadParagraphs: [
-    "I'm a Software Engineer with 4 years building production AI systems and full-stack platforms. Lead engineer on a multi-channel, multilingual Voice AI platform delivering sub-400ms latency and 97% transcript accuracy for enterprise airline and contact-centre clients — backed by end-to-end ownership of a 17-repo multi-tenant SaaS platform on Azure.",
-    "Earlier, I built chatbot and healthcare-PWA infrastructure at ARThink AI, automated enterprise HR workflows at SRM Software, and shipped production front-ends solo across four early-career ventures — e-commerce, EdTech, and hyperlocal retail. I also lead PR review and technical hiring for a 5-person engineering team, and I'm an IIT Roorkee Integrated M.Tech graduate.",
+    "I'm a Software Engineer with 4 years building production AI systems and full-stack platforms. At Steps AI I work on voice and agentic AI: phone and WhatsApp voice agents, the tools they use mid-call, and an omnichannel agent that follows one customer across chat and calls. Before that, at AionOS, I was lead engineer on a multi-channel, multilingual Voice AI platform delivering sub-400ms latency and 97% transcript accuracy for enterprise airline and contact-centre clients — backed by end-to-end ownership of a 17-repo multi-tenant SaaS platform on Azure.",
+    "Earlier, I built chatbot and healthcare-PWA infrastructure at ARThink AI, automated enterprise HR workflows at SRM Software, and shipped production front-ends solo across four early-career ventures — e-commerce, EdTech, and hyperlocal retail. At AionOS I also led PR review and technical hiring for a 5-person engineering team, and I'm an IIT Roorkee Integrated M.Tech graduate.",
   ],
   pillars: [
     {
@@ -94,6 +96,36 @@ export type Project = {
   featured?: boolean;
 };
 
+// Steps AI — full-time role, Nov 2026 – now.
+export const stepsaiProjects: Project[] = [
+  {
+    slug: "stepsai-voice-agents",
+    name: "Phone & WhatsApp Voice Agents",
+    summary: "AI agents that answer and place real calls over SIP and WhatsApp.",
+    tags: [{ label: "LIVEKIT", accent: true }, { label: "PLIVO" }, { label: "SARVAM" }],
+    accent: "teal",
+    icon: "phone",
+    featured: true,
+  },
+  {
+    slug: "stepsai-omnichannel",
+    name: "Omnichannel Chat + Voice Agent",
+    summary: "One customer across WhatsApp chat and phone calls, with shared memory.",
+    tags: [{ label: "LANGGRAPH" }, { label: "REDIS" }, { label: "WHATSAPP" }],
+    accent: "violet",
+    icon: "message-square",
+  },
+  {
+    slug: "stepsai-turn-fix",
+    name: "Voice Turn-Taking Fix",
+    summary: "Traced and fixed a production bug where agents went silent mid-call.",
+    tags: [{ label: "LIVEKIT" }, { label: "TEMPO" }, { label: "LOKI" }],
+    accent: "amber",
+    icon: "layers",
+  },
+];
+
+// AionOS — full-time role, Feb 2025 – Oct 2026.
 export const projects: Project[] = [
   {
     slug: "uniweave",
@@ -226,6 +258,33 @@ export type CaseStudy = {
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  "stepsai-voice-agents": {
+    problem:
+      "The platform's AI agents could only chat. Merchants needed them to answer and place real phone and WhatsApp calls, in Indian languages, on a carrier that stays affordable at scale.",
+    approach:
+      "A LiveKit voice worker with Sarvam speech in and out (Cartesia added later), a carrier layer for Exotel and Plivo managed from the admin panel, WhatsApp Calling through LiveKit's WhatsApp connector, and in-call tools: bookings, callbacks, WhatsApp messages, payment links and a warm handoff to a person.",
+    stack: ["LIVEKIT", "PLIVO", "WHATSAPP CALLING", "SARVAM", "FASTAPI", "NESTJS"],
+    outcome:
+      "Inbound and outbound phone and WhatsApp calls on one voice stack. Plivo chosen for India and the US after a cost comparison against Exotel.",
+  },
+  "stepsai-omnichannel": {
+    problem:
+      "A merchant's chat agent and voice agent knew nothing about each other, so a customer who moved from WhatsApp chat to a call had to start over.",
+    approach:
+      "Linked the two agents as a pair on one WhatsApp number. The chat agent can offer a call that starts once the customer taps Allow; each customer's last five chats and calls go into both agents' prompts, matched by phone number and cached in Redis; during a call the agent can send links and details into the chat.",
+    stack: ["LANGGRAPH", "POSTGRESQL", "REDIS", "META WHATSAPP API"],
+    outcome:
+      "One continuous conversation across chat and voice, with private call notes kept out of what the customer sees.",
+  },
+  "stepsai-turn-fix": {
+    problem:
+      "On live calls the agent went quiet mid-conversation, then kept asking whether the caller was still there; a caller who asked for English drifted back to Telugu.",
+    approach:
+      "Lined up Grafana Tempo traces and Loki logs from three test calls and found our speech-to-text wrapper closing the caller's turn before the transcript arrived, so each reply was cancelled and the agent stayed one turn behind. Held the end of speech until the matching transcript (capped at 2 s) and made a requested language stick for the rest of the call.",
+    stack: ["LIVEKIT", "SARVAM STT", "GRAFANA TEMPO", "LOKI", "PYTHON"],
+    outcome:
+      "Fix released to production the same day, with regression tests for the late-transcript cases.",
+  },
   uniweave: {
     problem:
       "17-repo multi-tenant platform, zero handoff documentation, cross-org data isolation not guaranteed.",
@@ -344,8 +403,15 @@ export type WorkChapter = {
 
 export const workChapters: WorkChapter[] = [
   {
+    slug: "stepsai",
+    eyebrow: "2026 — NOW",
+    heading: "Steps AI",
+    subhead: "Voice and agentic AI for a chat-and-voice customer platform.",
+    projects: stepsaiProjects,
+  },
+  {
     slug: "aionos",
-    eyebrow: "2025 — NOW",
+    eyebrow: "2025 — 2026",
     heading: "AionOS",
     subhead: "Voice AI, computer vision, and a 17-repo SaaS platform.",
     projects,
@@ -368,7 +434,13 @@ export const workChapters: WorkChapter[] = [
 
 export const timeline = [
   {
-    date: "FEB 2025 — NOW",
+    date: "NOV 2026 — NOW",
+    role: "Software Engineer",
+    company: "Steps AI",
+    body: "Voice and agentic AI: phone and WhatsApp voice agents, in-call tools, a linked chat-and-voice agent, production call fixes.",
+  },
+  {
+    date: "FEB 2025 — OCT 2026",
     role: "Software Engineer",
     company: "AionOS",
     body: "Lead engineer on an enterprise voice-AI platform; sole owner of UniWeave; also shipped IntelliVision and IntelliVideo.",
