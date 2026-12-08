@@ -81,18 +81,25 @@ export type Project = {
   accent: "teal" | "indigo" | "violet" | "amber" | "rose" | "sky";
   icon:
     | "network"
-    | "phone"
+    | "phone-call"
+    | "headset"
+    | "messages-square"
+    | "audio-waveform"
     | "eye"
     | "video"
     | "scan-face"
     | "landmark"
-    | "message-square"
-    | "users"
-    | "layers"
+    | "map-pinned"
+    | "bot"
+    | "heart-pulse"
+    | "workflow"
     | "shopping-cart"
     | "credit-card"
+    | "rocket"
     | "store"
-    | "heart-pulse";
+    | "globe"
+    | "smartphone"
+    | "layout-dashboard";
   featured?: boolean;
 };
 
@@ -105,7 +112,7 @@ export const navodayaProjects: Project[] = [
     summary: "Public site for an exam-prep institute, with admin-editable content.",
     tags: [{ label: "NEXT.JS", accent: true }, { label: "SEO" }, { label: "CLOUD RUN" }],
     accent: "sky",
-    icon: "layers",
+    icon: "globe",
     featured: true,
   },
   {
@@ -114,7 +121,7 @@ export const navodayaProjects: Project[] = [
     summary: "Student app for lessons, notes and CBT-style mock tests, on Google Play.",
     tags: [{ label: "REACT NATIVE", accent: true }, { label: "OTA UPDATES" }],
     accent: "teal",
-    icon: "phone",
+    icon: "smartphone",
   },
   {
     slug: "navodaya-admin",
@@ -122,7 +129,7 @@ export const navodayaProjects: Project[] = [
     summary: "Operations console for courses, content, students and payments.",
     tags: [{ label: "REDUX TOOLKIT" }, { label: "RBAC" }],
     accent: "violet",
-    icon: "users",
+    icon: "layout-dashboard",
   },
 ];
 
@@ -134,7 +141,7 @@ export const stepsaiProjects: Project[] = [
     summary: "AI agents that answer and place real calls over SIP and WhatsApp.",
     tags: [{ label: "LIVEKIT", accent: true }, { label: "PLIVO" }, { label: "SARVAM" }],
     accent: "teal",
-    icon: "phone",
+    icon: "phone-call",
     featured: true,
   },
   {
@@ -143,7 +150,7 @@ export const stepsaiProjects: Project[] = [
     summary: "One customer across WhatsApp chat and phone calls, with shared memory.",
     tags: [{ label: "LANGGRAPH" }, { label: "REDIS" }, { label: "WHATSAPP" }],
     accent: "violet",
-    icon: "message-square",
+    icon: "messages-square",
   },
   {
     slug: "stepsai-turn-fix",
@@ -151,7 +158,7 @@ export const stepsaiProjects: Project[] = [
     summary: "Traced and fixed a production bug where agents went silent mid-call.",
     tags: [{ label: "LIVEKIT" }, { label: "TEMPO" }, { label: "LOKI" }],
     accent: "amber",
-    icon: "layers",
+    icon: "audio-waveform",
   },
 ];
 
@@ -172,7 +179,7 @@ export const projects: Project[] = [
     summary: "Enterprise multilingual voice assistant, Microsoft-sponsored.",
     tags: [{ label: "AZURE OPENAI" }, { label: "TWILIO" }],
     accent: "indigo",
-    icon: "phone",
+    icon: "headset",
   },
   {
     slug: "intellivision",
@@ -216,7 +223,7 @@ export const arthinkProjects: Project[] = [
     summary: "Intelligent chatbot platform — ARThink AI.",
     tags: [{ label: "CHROMADB", accent: true }, { label: "PINECONE" }],
     accent: "teal",
-    icon: "message-square",
+    icon: "bot",
   },
   {
     slug: "onfit-ai",
@@ -232,7 +239,7 @@ export const arthinkProjects: Project[] = [
     summary: "Real-time tracking for state social schemes.",
     tags: [{ label: "NODE.JS" }, { label: "REST APIS" }],
     accent: "amber",
-    icon: "landmark",
+    icon: "map-pinned",
   },
 ];
 
@@ -244,7 +251,7 @@ export const earlyCareerProjects: Project[] = [
     summary: "Enterprise HR tooling — SRM Software Inc.",
     tags: [{ label: "GROOVY" }, { label: "ANGULAR" }],
     accent: "indigo",
-    icon: "users",
+    icon: "workflow",
   },
   {
     slug: "tradebuilder",
@@ -268,7 +275,7 @@ export const earlyCareerProjects: Project[] = [
     summary: "Founding front-end engineer, zero to production.",
     tags: [{ label: "FOUNDING ENGINEER" }],
     accent: "teal",
-    icon: "layers",
+    icon: "rocket",
   },
   {
     slug: "bechho",
