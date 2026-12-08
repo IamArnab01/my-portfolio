@@ -89,6 +89,22 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
 
+        {study?.links && (
+          <div className="flex flex-wrap gap-3">
+            {study.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[11px] tracking-[0.14em] text-(--signal) transition-colors hover:text-white"
+              >
+                {link.label.toUpperCase()} <span aria-hidden>↗</span>
+              </a>
+            ))}
+          </div>
+        )}
+
         <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
           {(study?.stack ?? project.tags.map((t) => t.label)).map((tech) => (
             <span

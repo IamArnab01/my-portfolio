@@ -1,7 +1,7 @@
 // Real content — matches docs/PRD.md §2 and the approved FIBER canvas 1:1.
 // Case-study copy is drawn verbatim from Arnab_Das_Resume.pdf (the public résumé,
 // not the internal AionOS one) — nothing here goes beyond what's already public.
-// Steps AI (Nov 2026 – now) copy is written from Arnab's own work notes, at feature level only:
+// Steps AI (contract, Nov – Dec 2026) copy is written from Arnab's own work notes, at feature level only:
 // no client names, ticket numbers or internal figures.
 
 export const nav = {
@@ -28,7 +28,7 @@ export const hero = {
     { text: "platforms.", y: 40, opacity: 0.68, blur: 1.5 },
   ],
   subhead:
-    "Software Engineer, 4 years — now building phone and WhatsApp voice agents at Steps AI. Before that, lead engineer on an enterprise voice-AI platform and sole technical owner of a 17-repo SaaS codebase at AionOS. IIT Roorkee.",
+    "Software Engineer, 4 years — most recently on a contract at Steps AI, building phone and WhatsApp voice agents. Before that, lead engineer on an enterprise voice-AI platform and sole technical owner of a 17-repo SaaS codebase at AionOS. IIT Roorkee.",
   primaryCta: { label: "View Work", href: "#work" },
   secondaryCta: { label: "Download Résumé", href: "/resume.pdf" },
 };
@@ -46,7 +46,7 @@ export const about = {
   eyebrow: "ABOUT",
   heading: "Background",
   leadParagraphs: [
-    "I'm a Software Engineer with 4 years building production AI systems and full-stack platforms. At Steps AI I work on voice and agentic AI: phone and WhatsApp voice agents, the tools they use mid-call, and an omnichannel agent that follows one customer across chat and calls. Before that, at AionOS, I was lead engineer on a multi-channel, multilingual Voice AI platform delivering sub-400ms latency and 97% transcript accuracy for enterprise airline and contact-centre clients — backed by end-to-end ownership of a 17-repo multi-tenant SaaS platform on Azure.",
+    "I'm a Software Engineer with 4 years building production AI systems and full-stack platforms. Most recently, on a contract at Steps AI, I worked on voice and agentic AI: phone and WhatsApp voice agents, the tools they use mid-call, and an omnichannel agent that follows one customer across chat and calls. Before that, at AionOS, I was lead engineer on a multi-channel, multilingual Voice AI platform delivering sub-400ms latency and 97% transcript accuracy for enterprise airline and contact-centre clients — backed by end-to-end ownership of a 17-repo multi-tenant SaaS platform on Azure.",
     "Earlier, I built chatbot and healthcare-PWA infrastructure at ARThink AI, automated enterprise HR workflows at SRM Software, and shipped production front-ends solo across four early-career ventures — e-commerce, EdTech, and hyperlocal retail. At AionOS I also led PR review and technical hiring for a 5-person engineering team, and I'm an IIT Roorkee Integrated M.Tech graduate.",
   ],
   pillars: [
@@ -96,7 +96,37 @@ export type Project = {
   featured?: boolean;
 };
 
-// Steps AI — full-time role, Nov 2026 – now.
+// Navodaya Studiz — a product built and shipped end to end (website, Android app, admin dashboard).
+// Shown in its own "Products" section, deliberately without dates.
+export const navodayaProjects: Project[] = [
+  {
+    slug: "navodaya-web",
+    name: "Navodaya Studiz Website",
+    summary: "Public site for an exam-prep institute, with admin-editable content.",
+    tags: [{ label: "NEXT.JS", accent: true }, { label: "SEO" }, { label: "CLOUD RUN" }],
+    accent: "sky",
+    icon: "layers",
+    featured: true,
+  },
+  {
+    slug: "navodaya-app",
+    name: "Navodaya Studiz Android App",
+    summary: "Student app for lessons, notes and CBT-style mock tests, on Google Play.",
+    tags: [{ label: "REACT NATIVE", accent: true }, { label: "OTA UPDATES" }],
+    accent: "teal",
+    icon: "phone",
+  },
+  {
+    slug: "navodaya-admin",
+    name: "Navodaya Studiz Admin Dashboard",
+    summary: "Operations console for courses, content, students and payments.",
+    tags: [{ label: "REDUX TOOLKIT" }, { label: "RBAC" }],
+    accent: "violet",
+    icon: "users",
+  },
+];
+
+// Steps AI — contract role, Nov – Dec 2026.
 export const stepsaiProjects: Project[] = [
   {
     slug: "stepsai-voice-agents",
@@ -255,9 +285,44 @@ export type CaseStudy = {
   approach: string;
   stack: string[];
   outcome: string;
+  links?: { label: string; href: string }[];
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  "navodaya-web": {
+    problem:
+      "A coaching institute for Jawahar Navodaya Vidyalaya and competitive exams needed an online home: a fast, search-friendly site where students and parents find courses, centres and contact details.",
+    approach:
+      "Server-rendered Next.js public pages with SEO metadata; content the institute edits itself from the admin dashboard (about page, gallery, centres with map embeds, testimonials); an enquiry pipeline; Razorpay payments confirmed by HMAC-verified webhooks. Deployed on Google Cloud Run with MongoDB Atlas.",
+    stack: ["NEXT.JS", "TYPESCRIPT", "TAILWIND CSS", "NODE/EXPRESS", "MONGODB", "CLOUD RUN"],
+    outcome:
+      "Live at navodayastudiz.com. Content updates are made from the admin dashboard, with no redeploy needed.",
+    links: [{ label: "Visit navodayastudiz.com", href: "https://navodayastudiz.com" }],
+  },
+  "navodaya-app": {
+    problem:
+      "Students needed to study on their phones: recorded lessons, notes and exam-style practice, with paid content protected and enrolment status always correct.",
+    approach:
+      "React Native app with phone + password or PIN login and email-OTP reset; enrolment-gated video and short-lived signed links for PDF notes; a CBT-style, one-question-per-screen mock-test engine with answer review; multi-language support; screen-capture protection on notes and tests; over-the-air updates so fixes ship without a store release.",
+    stack: ["REACT NATIVE", "TYPESCRIPT", "REACT NAVIGATION", "NODE/EXPRESS", "MONGODB", "GCS"],
+    outcome:
+      "Published on Google Play after a closed-testing round, with JavaScript fixes delivered as over-the-air updates.",
+    links: [
+      {
+        label: "Get it on Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.navodayastudiz.app",
+      },
+    ],
+  },
+  "navodaya-admin": {
+    problem:
+      "The institute's staff needed to run everything themselves: courses, lessons, mock tests, students, enrolments and pricing, without a developer in the loop.",
+    approach:
+      "A role-based admin zone in the same Next.js codebase (Redux Toolkit), backed by an Express + TypeScript API with JWT auth and RBAC: course and content management, a question editor with passages and images, discount pricing, enquiries, enrolments and a live/test payment switch.",
+    stack: ["NEXT.JS", "REDUX TOOLKIT", "EXPRESS", "TYPESCRIPT", "MONGODB", "JWT / RBAC"],
+    outcome:
+      "Day-to-day operations are run by the institute's own team. It is private to staff, so it isn't publicly linked.",
+  },
   "stepsai-voice-agents": {
     problem:
       "The platform's AI agents could only chat. Merchants needed them to answer and place real phone and WhatsApp calls, in Indian languages, on a carrier that stays affordable at scale.",
@@ -404,7 +469,7 @@ export type WorkChapter = {
 export const workChapters: WorkChapter[] = [
   {
     slug: "stepsai",
-    eyebrow: "2026 — NOW",
+    eyebrow: "NOV — DEC 2026 · CONTRACT",
     heading: "Steps AI",
     subhead: "Voice and agentic AI for a chat-and-voice customer platform.",
     projects: stepsaiProjects,
@@ -432,10 +497,19 @@ export const workChapters: WorkChapter[] = [
   },
 ];
 
+export const productChapter: WorkChapter = {
+  slug: "navodaya-studiz",
+  eyebrow: "PRODUCT · BUILT END TO END",
+  heading: "Navodaya Studiz",
+  subhead:
+    "An exam-prep platform: website, Android app and admin dashboard. Designed, built and shipped solo, from architecture to Play Store release.",
+  projects: navodayaProjects,
+};
+
 export const timeline = [
   {
-    date: "NOV 2026 — NOW",
-    role: "Software Engineer",
+    date: "NOV — DEC 2026",
+    role: "Software Engineer (Contract)",
     company: "Steps AI",
     body: "Voice and agentic AI: phone and WhatsApp voice agents, in-call tools, a linked chat-and-voice agent, production call fixes.",
   },
